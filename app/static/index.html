@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Tracker — Moosa Masoom (portfolio demo)</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Job Application Tracker</h1>
+  <p class="sub">Portfolio demo by Moosa Masoom · Python stdlib REST API + vanilla JS · all demo data is fictional</p>
+</header>
+
+<section id="dashboard" aria-label="Dashboard">
+  <div class="card"><span class="num" id="stat-total">–</span><span class="label">Total</span></div>
+  <div class="card"><span class="num" id="stat-submitted">–</span><span class="label">Submitted</span></div>
+  <div class="card"><span class="num" id="stat-response">–</span><span class="label">Response rate</span></div>
+  <div class="card"><span class="num" id="stat-interviews">–</span><span class="label">Interviews</span></div>
+  <div class="card"><span class="num" id="stat-offers">–</span><span class="label">Offers</span></div>
+  <div class="card wide"><span class="label">By status</span><span id="stat-by-status">–</span></div>
+</section>
+
+<section class="panel">
+  <h2>Search &amp; filter</h2>
+  <div class="row">
+    <input id="filter-q" type="search" placeholder="Search company, role, location, notes…">
+    <input id="filter-company" type="search" placeholder="Company contains…">
+    <select id="filter-status">
+      <option value="">All statuses</option>
+      <option>wishlist</option><option>applied</option><option>screening</option>
+      <option>interview</option><option>offer</option><option>rejected</option><option>withdrawn</option>
+    </select>
+    <button id="filter-clear" type="button">Clear</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 id="form-title">Add application</h2>
+  <form id="app-form">
+    <input type="hidden" id="f-id">
+    <div class="row">
+      <label>Company *<input id="f-company" required></label>
+      <label>Role *<input id="f-role" required></label>
+      <label>Location<input id="f-location"></label>
+      <label>Status
+        <select id="f-status">
+          <option>wishlist</option><option selected>applied</option><option>screening</option>
+          <option>interview</option><option>offer</option><option>rejected</option><option>withdrawn</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Applied date<input id="f-applied" type="date"></label>
+      <label>Interview date<input id="f-interview" type="date"></label>
+      <label>Salary min (NZD)<input id="f-salary-min" type="number" min="0"></label>
+      <label>Salary max (NZD)<input id="f-salary-max" type="number" min="0"></label>
+      <label>Source<input id="f-source"></label>
+    </div>
+    <div class="row">
+      <label class="grow">Notes<input id="f-notes"></label>
+      <label>Demo token<input id="f-token" value="demo-token" title="Auth-lite demo header — not production auth"></label>
+    </div>
+    <div class="row">
+      <button type="submit" id="form-submit">Add</button>
+      <button type="button" id="form-cancel" hidden>Cancel edit</button>
+      <span id="form-msg" role="status"></span>
+    </div>
+    <p class="hint">Auth-lite demo: writes send <code>X-Demo-Token</code>. This is a demo gate, not production authentication.</p>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Applications <span id="count"></span></h2>
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Status</th><th>Applied</th><th>Salary (NZD)</th><th>Actions</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody>
+  </table>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>

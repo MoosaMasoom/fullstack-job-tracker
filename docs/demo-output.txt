@@ -1,0 +1,32 @@
+Fullstack Job Tracker — demo output (captured from a real run)
+All seed data is fictional. Python stdlib only; nothing installed.
+
+$ python -m app --seed --stats --db demo.sqlite3
+Seeded 8 fictional demo application(s) into demo.sqlite3
+{
+  "total": 8,
+  "by_status": {
+    "wishlist": 1,
+    "applied": 2,
+    "screening": 1,
+    "interview": 1,
+    "offer": 1,
+    "rejected": 1,
+    "withdrawn": 1
+  },
+  "submitted": 6,
+  "responded": 4,
+  "response_rate": 0.6667,
+  "interviews": 2,
+  "offers": 1
+}
+
+$ python -m unittest discover -s tests
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.551s
+
+OK
+
+To run the web UI:  python -m app --seed   then open http://127.0.0.1:8000
+Writes need header: X-Demo-Token: demo-token  (auth-lite demo, NOT production auth)
